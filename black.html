@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Black Website</title>
+
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            background-color:#111;
+            font-family: Arial, sans-serif;
+            text-align:center;
+            color:white;
+        }
+
+        h1{
+            font-size:60px;
+            margin-top:20px;
+        }
+
+        .box{
+            width:600px;
+            height:600px;
+            margin:40px auto;
+            position:relative;
+            overflow:hidden;
+            background:rgba(0,0,0,0.2); /* 20% opacity */
+            border-radius:10px;
+        }
+
+        .slides{
+            width:100%;
+            height:100%;
+            position:absolute;
+            background-size:cover;
+            background-position:center;
+            transition:1s ease-in-out;
+        }
+
+        .content{
+            position:absolute;
+            bottom:20px;
+            left:20px;
+            right:20px;
+            background:rgba(0,0,0,0.6);
+            padding:15px;
+            border-radius:8px;
+        }
+
+        .red{color:red;}
+        .green{color:green;}
+        .yellow{color:yellow;}
+        .orange{color:orange;}
+        .pink{color:pink;}
+    </style>
+</head>
+
+<body>
+
+<h1>Black</h1>
+
+<div class="box">
+    <div class="slides" id="slider"></div>
+
+    <div class="content">
+        <p>
+            <span class="red">Black</span> is a powerful and elegant color. 
+            <span class="green">Black</span> represents strength, mystery and confidence. 
+            Many people love <span class="yellow">Black</span> because it looks simple and stylish. 
+            <span class="orange">Black</span> can make other colors look brighter. 
+            <span class="pink">Black</span> is often used in fashion, art and design to create a bold look.
+        </p>
+    </div>
+</div>
+
+<script>
+    const images = [
+        ".trashed-1772636045-IMG_2185~2.jpg",
+        "IMG_1580-1~2.jpg",
+        "IMG_20260201_164648778_HDR_AE.jpg",
+        "IMG_20260201_164706863_HDR_AE.jpg",
+        "IMG_20260201_164721365_HDR_AE.jpg",
+        "IMG_20260201_164727007_HDR_AE.jpg",
+        "IMG_20260201_164934697_HDR_AE.jpg",
+        "IMG_20260201_164953270_HDR_AE.jpg",
+        "IMG_20260201_164954677_HDR_AE.jpg",
+        "IMG_20260201_165153401_HDR_AE.jpg"
+    ];
+
+    let index = 0;
+    const slider = document.getElementById("slider");
+
+    function changeSlide(){
+        slider.style.backgroundImage = "url('" + images[index] + "')";
+        index++;
+        if(index >= images.length){
+            index = 0;
+        }
+    }
+
+    changeSlide();
+    setInterval(changeSlide, 3000); // change every 3 seconds
+</script>
+
+</body>
+</html>
